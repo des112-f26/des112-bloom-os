@@ -52,10 +52,11 @@
 
   /* chapter heads */
   section.ch{padding:96px 0 40px;border-bottom:1px solid var(--line)}
-  .chead{display:grid;grid-template-columns:auto 1fr;gap:0 22px;align-items:end;margin-bottom:40px}
-  .chead .no{font-family:Anton,sans-serif;font-size:clamp(84px,14vw,170px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
-  .chead .t small{display:block;font:600 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
-  .chead h2{margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(44px,7vw,92px);line-height:.9}
+  .chead{display:grid;grid-template-columns:auto 1fr;gap:16px 28px;align-items:end;margin-bottom:40px}
+  .chead .no{display:block;font-family:Anton,sans-serif;font-size:clamp(84px,14vw,170px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+  .chead .t{padding-bottom:.08em}
+  .chead .t small{display:block;font:600 11px/1.4 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+  .chead h2{margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(40px,6.4vw,88px);line-height:1.02}
   .lede{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3vw,32px);line-height:1.3;max-width:860px;margin:0 0 28px}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
   .muted{color:var(--ink-2)}
@@ -107,7 +108,8 @@
   /* process */
   .bandimg{position:relative;height:340px;overflow:hidden;margin:0 0 40px}
   .bandimg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.8)}
-  .bandimg span{position:absolute;left:20px;bottom:14px;font:400 clamp(48px,9vw,110px)/.85 Anton,sans-serif;color:#fff;mix-blend-mode:difference}
+  .bandimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.85),rgba(5,5,5,.15) 60%)}
+  .bandimg span{position:absolute;z-index:1;left:20px;top:18px;font:400 clamp(44px,8vw,100px)/1 Anton,sans-serif;color:#fff}
   .ver{display:grid;grid-template-columns:200px 1fr;gap:28px;border-top:1px solid var(--line);padding:30px 0}
   .ver .vn{font-family:Anton,sans-serif;font-size:64px;line-height:.85}
   .ver .vn small{display:block;font:600 11px/1.4 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:10px}
@@ -230,10 +232,10 @@
     <figure><div class="ph"><img src="assets/research/fruit-circles.jpg" alt="Rings of fruit going from flower to ripe fruit"></div><figcaption><b>Extra · Ripening rings</b>Flower to fruit in a circle: the seasons as one continuous loop. This board was the inspiration for the whole app.</figcaption></figure>
   </div>
 
-  <h3>Are.na · visual references</h3>
+  <h3>Reference board · visual references</h3>
   <div class="arena-cta">
-    <p><b>Electronic everlasting flowers.</b> My mood board collects flowers made of wire, circuit boards, glass and metal: living things rebuilt as machines. They shaped the look of the flowers in Bloom OS.</p>
-    <a class="btn red" href="#arena-full">See the full board ↓</a>
+    <p><b>Electronic everlasting flowers.</b> My reference board collects flowers made of wire, circuit boards, glass and metal: living things rebuilt as machines. They shaped the look of the flowers in Bloom OS.</p>
+    <a class="btn red" href="#arena-full">See the reference board ↓</a>
   </div>
   <div id="arena-full">
     <p class="muted" style="margin:0 0 12px">Grouped by theme. Hover to see each in color.</p>
@@ -290,7 +292,7 @@
   </div></div>
 
   <div class="ver"><div class="vn">v2.0<small>Electronic flowers · Dec 1</small></div><div>
-    <p>The big shift: flowers became electronic everlasting flowers in metal and glass, inspired by my Are.na board. Lock in became "Pick a tape": each task is a cassette with its own music.</p>
+    <p>The big shift: flowers became electronic everlasting flowers in metal and glass, inspired by my reference board. Lock in became "Pick a tape": each task is a cassette with its own music.</p>
     <p class="muted"><b>What changed next:</b> the concept clicked, but the grey studio look was too quiet. I wanted it bolder and darker.</p>
     <div class="strip">
       <img src="assets/process/v2-01.jpg" alt="Version 2 screen"><img src="assets/process/v2-02.jpg" alt="Version 2 screen"><img src="assets/process/v2-03.jpg" alt="Version 2 screen"><img src="assets/process/v2-04.jpg" alt="Version 2 screen"><img src="assets/process/v2-05.jpg" alt="Version 2 screen"><img src="assets/process/v2-06.jpg" alt="Version 2 screen"><img src="assets/process/v2-07.jpg" alt="Version 2 screen">
@@ -349,7 +351,7 @@
 
   <div class="links">
     <a class="btn solid" href="https://github.com/des112-f26/des112-bloom-os">GitHub repo →</a>
-    <a class="btn" href="#arena-full">Are.na board →</a>
+    <a class="btn" href="#arena-full">Reference board →</a>
     <a class="btn" href="app/">Live demo →</a>
   </div>
 
@@ -359,7 +361,7 @@
     <li>Built with HTML, CSS and JavaScript; 3D with <a href="https://threejs.org">three.js</a> (MIT License); fonts from Google Fonts (Anton, Cormorant Garamond, Inter, Montserrat; SIL Open Font License)</li>
     <li>Hero photo: <a href="https://commons.wikimedia.org/wiki/File:Lily_(41187088220).jpg">"Lily"</a> by Johan Neven, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, converted to black and white</li>
     <li>Process photo: <a href="https://commons.wikimedia.org/wiki/File:Lightning_striking_the_Eiffel_Tower_-_NOAA.jpg">"Lightning striking the Eiffel Tower"</a> by Gabriel Loppé (1902), public domain</li>
-    <li>Research and Are.na images: collected references, rights belong to their original creators</li>
+    <li>Research and reference-board images: collected references, rights belong to their original creators</li>
     <li>Interview participants: five people who kindly shared their time, kept anonymous</li>
   </ul>
 </div></section>
