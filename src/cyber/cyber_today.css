@@ -419,5 +419,7 @@ html body.focus-live #focus[data-state="break"] .actions .btn{background:rgba(14
 #focus:is([data-state="watering"],[data-state="break"]) .tframe{opacity:0!important;transition:opacity 1.2s}
 
 /* ===== v21: the Today flower is a little smaller (about 85%), scaled about the centre of its orbit ring; the ring shrinks with it ===== */
-#today.px .px-poster .flower-stage{transform:scale(.85)!important;transform-origin:46.5% 52%!important}
+/* (v21b: the flower is made smaller by pulling the camera back in fitToday, so its canvas keeps full size and nothing is clipped) */
 #today .px-orbit{width:104%}
+/* v21b: the flower canvas reaches past both screen edges (same centre), so petals are never cut by its edge */
+#today.px .px-poster .flower-stage{left:-18%!important;width:176%!important}

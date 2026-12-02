@@ -1494,8 +1494,10 @@ html body.focus-live #focus[data-state="break"] .actions .btn{background:rgba(14
 #focus:is([data-state="watering"],[data-state="break"]) .tframe{opacity:0!important;transition:opacity 1.2s}
 
 /* ===== v21: the Today flower is a little smaller (about 85%), scaled about the centre of its orbit ring; the ring shrinks with it ===== */
-#today.px .px-poster .flower-stage{transform:scale(.85)!important;transform-origin:46.5% 52%!important}
+/* (v21b: the flower is made smaller by pulling the camera back in fitToday, so its canvas keeps full size and nothing is clipped) */
 #today .px-orbit{width:104%}
+/* v21b: the flower canvas reaches past both screen edges (same centre), so petals are never cut by its edge */
+#today.px .px-poster .flower-stage{left:-18%!important;width:176%!important}
 </style>
 </head>
 <body>
@@ -3546,7 +3548,7 @@ function fitToday() {
   const lim = Math.min(nav.getBoundingClientRect().top, ring ? ring.getBoundingClientRect().top : 1e9) + scrolled - 8;
   const h = Math.round(Math.max(380, Math.min(760, lim - top)));
   if (Math.abs(h - po.offsetHeight) > 1) po.style.height = h + 'px';
-  const v = Today.view && Today.view.view; if (v) v.opt.zoom = clamp(h / 620 * 1.55, 1.05, 1.6);
+  const v = Today.view && Today.view.view; if (v) { const z = clamp(h / 620 * 1.55, 1.05, 1.6) * .85, el = $('#todayFlower'), W = el ? el.offsetWidth : 0, H = el ? el.offsetHeight || 1 : 1, vf = a => a >= .75 ? 30 : 2 * Math.atan(Math.tan(15 * Math.PI / 180) * .75 / a) * 180 / Math.PI; v.opt.zoom = W ? z * vf(W / H) / vf(W * 116 / 176 / H) : z; };
 }
 window.addEventListener('resize', () => fitToday());
 // each kind of flower brings its own accent colour

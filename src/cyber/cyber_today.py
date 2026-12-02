@@ -114,7 +114,7 @@ s = s.replace(m.group(0), r"""function fitToday() {
   const lim = Math.min(nav.getBoundingClientRect().top, ring ? ring.getBoundingClientRect().top : 1e9) + scrolled - 8;
   const h = Math.round(Math.max(380, Math.min(760, lim - top)));
   if (Math.abs(h - po.offsetHeight) > 1) po.style.height = h + 'px';
-  const v = Today.view && Today.view.view; if (v) v.opt.zoom = clamp(h / 620 * 1.55, 1.05, 1.6);
+  const v = Today.view && Today.view.view; if (v) { const z = clamp(h / 620 * 1.55, 1.05, 1.6) * .85, el = $('#todayFlower'), W = el ? el.offsetWidth : 0, H = el ? el.offsetHeight || 1 : 1, vf = a => a >= .75 ? 30 : 2 * Math.atan(Math.tan(15 * Math.PI / 180) * .75 / a) * 180 / Math.PI; v.opt.zoom = W ? z * vf(W / H) / vf(W * 116 / 176 / H) : z; };
 }
 """, 1)
 rep("const Today = {\n  view: null,", r"""// each kind of flower brings its own accent colour
