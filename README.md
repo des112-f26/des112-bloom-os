@@ -26,7 +26,7 @@ src/               source code
   modules/         flower, audio and water JavaScript modules
 docs/              everything GitHub Pages serves
   index.html       project / documentation website
-  assets/          app icon and screenshots (screen recording coming soon)
+  assets/          icon, screenshots, demo video, research and Are.na images, photos
   app/index.html   the built, working demo
 ```
 

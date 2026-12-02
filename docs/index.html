@@ -4,91 +4,377 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bloom OS</title>
-<meta name="description" content="Bloom OS is a focus timer where every session grows a flower. DES112 project.">
-<meta name="theme-color" content="#060607">
+<meta name="description" content="Bloom OS by Jean X: a focus timer where every Lock in grows an electronic flower. DES112 project documentation.">
+<meta name="theme-color" content="#050505">
 <link rel="icon" type="image/png" href="assets/apple-touch-icon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#060607;--card:#111215;--line:rgba(255,255,255,.1);--ink:#f4f4f2;--ink-2:#a3a5aa;--acc:#C8F53C;--pink:#F037A5}
+  :root{--bg:#050505;--paper:#ececea;--ink:#f2f2f0;--ink-2:#9a9a98;--line:rgba(255,255,255,.14);--red:#d3141c;--acc:#C8F53C}
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:var(--acc)}
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
-  header{padding:56px 0 32px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
-  header img{width:84px;height:84px;border-radius:20px}
-  h1{font:800 clamp(40px,8vw,64px)/1 Montserrat,sans-serif;letter-spacing:-.01em;margin:0}
-  h1 span{color:var(--acc)}
-  .tag{color:var(--ink-2);margin:8px 0 0;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
-  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 40px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
-  .btn.main{background:var(--acc);color:#0b0c0e}
-  .btn.ghost{border:1px solid var(--line);color:var(--ink)}
-  h2{font:700 13px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:56px 0 18px}
-  p.lead{font-size:clamp(18px,2.4vw,22px);line-height:1.5;max-width:720px;margin:0}
-  .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .shots figure{margin:0}
-  .shots img{width:100%;aspect-ratio:390/844;object-fit:cover;border-radius:22px;border:1px solid var(--line);display:block;background:#000}
-  .shots figcaption{font-size:13px;color:var(--ink-2);margin-top:8px;text-align:center}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
-  .card h3{margin:0 0 6px;font:700 17px/1.3 Montserrat,sans-serif}
-  .card p{margin:0;color:var(--ink-2);font-size:15px}
-  ol.steps{margin:0;padding-left:22px;color:var(--ink-2)} ol.steps li{margin:6px 0} ol.steps b{color:var(--ink)}
-  .video{border:1px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;color:var(--ink-2)}
-  footer{margin:72px 0 40px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-2);font-size:14px}
-  @media (max-width:720px){.shots{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}header{padding-top:36px}}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.005em;text-transform:none}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+  .red{color:var(--red)}
+
+  /* top nav */
+  nav.top{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav.top .wrap{display:flex;gap:18px;align-items:center;height:52px;overflow-x:auto;scrollbar-width:none}
+  nav.top .wrap::-webkit-scrollbar{display:none}
+  nav.top a{font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);white-space:nowrap}
+  nav.top a:hover{color:var(--ink)}
+  nav.top .mark{font:800 15px/1 Montserrat,sans-serif;letter-spacing:0;color:var(--ink);margin-right:auto}
+  nav.top .mark b{color:var(--acc)}
+
+  /* hero */
+  .hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .bg{position:absolute;inset:0;background:url(assets/photos/lily-bw.jpg) 62% 40%/cover no-repeat;filter:grayscale(1) contrast(1.15) brightness(.62)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.2),rgba(5,5,5,.15) 40%,#050505 96%)}
+  .hero .wrap{position:relative;z-index:1;padding-top:120px;padding-bottom:56px;width:100%}
+  .hero .who{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .hero .who img{width:64px;height:64px;border-radius:16px;border:1px solid var(--line)}
+  .hero .who span{font:600 12px/1.3 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+  .hero .who span b{display:block;color:var(--ink);font-size:15px;letter-spacing:.06em}
+  .hero h1{margin:0;font-size:clamp(76px,17vw,210px);line-height:.86;color:#fff}
+  .hero h1 i{font-style:normal;color:var(--acc)}
+  .hero .zh{font:italic 600 clamp(20px,2.6vw,28px)/1.2 "Cormorant Garamond",serif;color:#ff3d44;margin:14px 0 8px;letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+  .hero .pitch{font-size:clamp(18px,2.4vw,24px);line-height:1.4;max-width:680px;margin:0 0 30px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;font:600 13px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid #fff}
+  .btn.solid{background:#fff;color:#050505}
+  .btn.red{background:var(--red);border-color:var(--red);color:#fff}
+
+  /* chapter heads */
+  section.ch{padding:96px 0 40px;border-bottom:1px solid var(--line)}
+  .chead{display:grid;grid-template-columns:auto 1fr;gap:0 22px;align-items:end;margin-bottom:40px}
+  .chead .no{font-family:Anton,sans-serif;font-size:clamp(84px,14vw,170px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+  .chead .t small{display:block;font:600 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+  .chead h2{margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(44px,7vw,92px);line-height:.9}
+  .lede{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3vw,32px);line-height:1.3;max-width:860px;margin:0 0 28px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .muted{color:var(--ink-2)}
+  h3{font:600 13px/1.2 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:44px 0 16px;color:var(--ink)}
+  h3::before{content:"— ";color:var(--red)}
+
+  /* paper panels (light chapters, like the reference) */
+  .paper{background:var(--paper);color:#111}
+  .paper .muted{color:#555}
+  .paper .chead .no{-webkit-text-stroke-color:rgba(0,0,0,.45)}
+  .paper h3{color:#111}
+  .paper .card{background:#fff;border-color:rgba(0,0,0,.1)}
+  .card{border:1px solid var(--line);padding:22px;background:rgba(255,255,255,.03)}
+
+  /* interviews */
+  .iv{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .iv .card .who{font-family:Anton,sans-serif;font-size:28px;line-height:1;display:flex;gap:10px;align-items:baseline;margin-bottom:12px}
+  .iv .card .who em{font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--red)}
+  .iv q{display:block;font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.3;margin:2px 0 12px;quotes:"\201C" "\201D"}
+  .iv .q{font-size:13px;color:#555;margin:0}
+  .learn{margin-top:20px;border-left:3px solid var(--red);padding:6px 0 6px 18px}
+  .learn li{margin:6px 0}
+
+  /* galleries */
+  .gal{display:grid;gap:14px}
+  .gal.g3{grid-template-columns:repeat(3,1fr)}
+  .gal.g4{grid-template-columns:repeat(4,1fr)}
+  figure{margin:0}
+  figure img{width:100%;height:100%;object-fit:cover}
+  figure .ph{aspect-ratio:3/4;overflow:hidden;background:#111}
+  .paper figure .ph{background:#ddd}
+  figcaption{font-size:13px;line-height:1.45;margin-top:10px}
+  figcaption b{display:block;font:600 11px/1.2 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+  .bwhover figure img{filter:grayscale(1) contrast(1.05);transition:filter .5s}
+  .bwhover figure:hover img{filter:none}
+  .arena-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:1px solid currentColor;padding:20px 22px;margin:8px 0 28px}
+  .arena-cta p{margin:0;max-width:640px}
+
+  /* ideas */
+  .ideas{display:grid;gap:14px}
+  .idea{display:grid;grid-template-columns:90px 1fr;gap:18px;border-top:1px solid var(--line);padding:22px 0}
+  .idea .n{font-family:Anton,sans-serif;font-size:54px;line-height:.9;color:var(--ink-2)}
+  .idea h4{margin:0 0 6px;font:400 30px/1 Anton,sans-serif}
+  .idea p{margin:0;max-width:760px}
+  .idea.chosen{background:var(--red);color:#fff;padding:24px 22px;border:0}
+  .idea.chosen .n{color:#fff}
+  .tag{display:inline-block;font:600 10px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;border:1px solid currentColor;padding:5px 8px;margin-left:10px;vertical-align:middle}
+
+  /* process */
+  .bandimg{position:relative;height:340px;overflow:hidden;margin:0 0 40px}
+  .bandimg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.8)}
+  .bandimg span{position:absolute;left:20px;bottom:14px;font:400 clamp(48px,9vw,110px)/.85 Anton,sans-serif;color:#fff;mix-blend-mode:difference}
+  .ver{display:grid;grid-template-columns:200px 1fr;gap:28px;border-top:1px solid var(--line);padding:30px 0}
+  .ver .vn{font-family:Anton,sans-serif;font-size:64px;line-height:.85}
+  .ver .vn small{display:block;font:600 11px/1.4 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:10px}
+  .strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin;margin-top:14px}
+  .strip img{height:230px;width:auto;flex:none;border:1px solid var(--line)}
+  .prompt{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.3;border-left:3px solid var(--red);padding:2px 0 2px 16px;margin:14px 0 6px}
+  .prompt + .res{margin:0 0 6px 19px;color:var(--ink-2);font-size:14px}
+
+  /* app */
+  .appgrid{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:40px;align-items:start}
+  video{width:100%;display:block;background:#000;border:1px solid var(--line);border-radius:28px}
+  .qr{display:flex;gap:18px;align-items:center;margin:26px 0}
+  .qr #qr{background:#fff;padding:10px;width:150px;height:150px;flex:none}
+  .qr #qr svg,.qr #qr img{width:100%;height:100%}
+  .explore{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .explore .ph{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#0d0d0d;border:1px solid var(--line)}
+  .wm{font-size:clamp(26px,3.4vw,40px);line-height:1}
+  .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .shots img{aspect-ratio:390/844;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+
+  /* reflection */
+  .refl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .refl .card h4{margin:0 0 8px;font:400 30px/1 Anton,sans-serif}
+  .links{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+  .credits{font-size:13px;line-height:1.6}
+  .credits li{margin:4px 0}
+  footer{padding:40px 0 60px;color:var(--ink-2);font-size:13px}
+
+  @media (max-width:860px){
+    .cols,.appgrid,.refl{grid-template-columns:1fr}
+    .gal.g4{grid-template-columns:repeat(2,1fr)}
+    .gal.g3{grid-template-columns:repeat(2,1fr)}
+    .shots{grid-template-columns:repeat(2,1fr)}
+    .ver{grid-template-columns:1fr;gap:10px}
+    .idea{grid-template-columns:56px 1fr}
+    .idea .n{font-size:40px}
+    .explore{grid-template-columns:1fr 1fr}
+    .chead{grid-template-columns:1fr}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="assets/apple-touch-icon.png" alt="Bloom OS app icon: a circuit-board flower">
-    <div>
-      <h1>BLOOM<span>.OS</span></h1>
-      <p class="tag">A focus timer that grows flowers · DES112</p>
+
+<nav class="top"><div class="wrap">
+  <span class="mark">BLOOM<b>.OS</b></span>
+  <a href="#question">Question</a><a href="#research">Research</a><a href="#ideas">Ideas</a><a href="#process">Process</a><a href="#app">The App</a><a href="#reflection">Reflection</a>
+</div></nav>
+
+<!-- 1 HERO -->
+<header class="hero">
+  <div class="bg" role="img" aria-label="Black and white photograph of a lily"></div>
+  <div class="wrap">
+    <div class="who"><img src="assets/apple-touch-icon.png" alt="Bloom OS app icon: green circuit traces forming a five-petal flower"><span><b>Jean X</b>DES112 · Final project</span></div>
+    <h1 class="anton">BLOOM<i>.</i>OS</h1>
+    <p class="zh">Time is not counted here. It blooms.</p>
+    <p class="pitch">A focus app where every Lock in grows an electronic flower, so finishing your work feels like a reward instead of a countdown.</p>
+    <div class="btns">
+      <a class="btn solid" href="app/">Open the live demo →</a>
+      <a class="btn" href="https://github.com/des112-f26/des112-bloom-os">GitHub repo</a>
     </div>
-  </header>
+  </div>
+</header>
 
-  <div class="cta">
-    <a class="btn main" href="app/">Open the app →</a>
-    <a class="btn ghost" href="https://github.com/des112-f26/des112-bloom-os">Source on GitHub</a>
+<!-- 2 QUESTION -->
+<section class="ch" id="question"><div class="wrap">
+  <div class="chead"><span class="no">01</span><div class="t"><small>Chapter 01 · The Question</small><h2>How can locking in feel like growing something?</h2></div></div>
+  <p class="lede">Most focus tools treat time as something to survive: a number counting down, a streak you can break. I wanted to ask how locking in could become a process that gives you a <span class="red">sense of achievement</span>, that feels happy, and that is never boring.</p>
+  <div class="cols">
+    <div>
+      <h3>My angle on time</h3>
+      <p>Before clocks existed, people read time through nature: the phases of the moon, the plants of each season, a flower opening and wilting. Bloom OS goes back to that idea. It does not put a big countdown in front of you, which takes away some of the anxiety a clock brings. Instead, time shows up as a flower that slowly opens while you work, and the finished flower becomes your trophy.</p>
+    </div>
+    <div>
+      <h3>Who I designed for</h3>
+      <p>Students and young workers who know they should focus but find timers stressful or dull. They often feel guilty about breaks, lose track when tasks pile up, and want proof that their effort added up to something. I designed for that person: someone who needs company and a small reward more than another alarm.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3 RESEARCH -->
+<section class="ch paper" id="research"><div class="wrap">
+  <div class="chead"><span class="no">02</span><div class="t"><small>Chapter 02 · Research</small><h2>Listening, then looking back in time</h2></div></div>
+
+  <h3>Five user interviews</h3>
+  <div class="iv">
+    <div class="card"><div class="who">01 <em>Student</em></div>
+      <p class="q">Q: How do you manage your time?</p><q>I usually plan my day around classes and deadlines. I use Google Calendar to remember deadlines.</q>
+      <p class="q">Q: How do you feel about taking breaks?</p><q>I sometimes feel guilty when I take breaks because there's always something else I need to finish.</q></div>
+    <div class="card"><div class="who">02 <em>Student</em></div>
+      <p class="q">Q: How do you manage your time?</p><q>I don't really plan my day. I just do whatever is most urgent.</q>
+      <p class="q">Q: When do you usually take breaks?</p><q>When the assignments turn overwhelming.</q></div>
+    <div class="card"><div class="who">03 <em>Student</em></div>
+      <p class="q">Q: Do you prefer long or short study sessions?</p><q>I prefer studying for a few hours without interruptions. Short breaks sometimes make it harder to focus again.</q>
+      <p class="q">Q: Would you use a virtual plant app?</p><q>Maybe.</q></div>
+    <div class="card"><div class="who">04 <em>Mother</em></div>
+      <p class="q">Q: How has your relationship with time changed?</p><q>When I was younger, I finished everything as soon as possible. Now I try to slow down.</q>
+      <p class="q">Q: How do you usually relax?</p><q>I just browse social media.</q></div>
+    <div class="card"><div class="who">05 <em>Supervisor</em></div>
+      <p class="q">Q: How do you manage your workday?</p><q>I organize my day around meetings and deadlines. Sometimes unexpected tasks change my entire schedule.</q>
+      <p class="q">Q: What would make a break reminder useful?</p><q>It should be flexible. I don't want notifications interrupting me.</q></div>
+  </div>
+  <div class="learn">
+    <b>What I learned</b>
+    <ul>
+      <li><b>Breaks feel like guilt.</b> People feel they have not earned rest, so the app should make breaks part of the progress, not a failure.</li>
+      <li><b>Deadlines run the day.</b> Most people react to whatever is most urgent, so starting a session should take one tap.</li>
+      <li><b>Interruptions hurt.</b> Long, quiet sessions and no pushy notifications: the app should stay calm and flexible.</li>
+      <li><b>Slowing down is a value.</b> Time that is felt, not only counted, came up again and again.</li>
+    </ul>
   </div>
 
-  <p class="lead">Bloom OS turns focus time into something you can see. Pick a tape for what you are doing, lock in, and a new flower opens while its music plays. Every finished session adds a flower to your library, and your day adds up in Reflect.</p>
-
-  <h2>Screens</h2>
-  <div class="shots">
-    <figure><img src="assets/screen-today.jpg" alt="Today screen with a large 3D chrome flower that tells the time"><figcaption>Today</figcaption></figure>
-    <figure><img src="assets/screen-lockin.jpg" alt="Lock in screen showing a stack of cassette tapes to choose from"><figcaption>Lock in</figcaption></figure>
-    <figure><img src="assets/screen-library.jpg" alt="Flower Library screen listing grown flowers"><figcaption>Library</figcaption></figure>
-    <figure><img src="assets/screen-reflect.jpg" alt="Daily Reflection screen with focus and break totals"><figcaption>Reflect</figcaption></figure>
+  <h3>Five examples of cultural time</h3>
+  <p class="muted" style="max-width:760px">Before clocks existed, people measured time through nature, like the growth of plants and the movement of the moon. These five examples became the base of the app.</p>
+  <div class="gal g3 bwhover" style="margin-top:20px">
+    <figure><div class="ph"><img src="assets/research/medieval.jpg" alt="Medieval European manuscript page with a circular lunar calendar"></div><figcaption><b>01 · Medieval Europe</b>A lunar wheel: time is a circle of moon phases, read by looking up, not at a number.</figcaption></figure>
+    <figure><div class="ph"><img src="assets/research/wuhou.jpg" alt="Chinese phenology chart 物候图 with seasonal plants around a circle"></div><figcaption><b>02 · Chinese traditions · 物候图</b>The phenology chart marks the year by what grows, ripens and blooms. My disc-shaped "traditional clock" inspiration.</figcaption></figure>
+    <figure><div class="ph"><img src="assets/research/orchid-clock.jpg" alt="Two orchid flowers used as clock faces, one fresh and one dried"></div><figcaption><b>03 · Flower clocks</b>The same orchid as a clock face at 00:05 and at 23:13: a day is the distance from fresh to dried.</figcaption></figure>
+    <figure><div class="ph"><img src="assets/research/petal-circle.jpg" alt="Cherry blossoms arranged in a circle from bud to falling petals"></div><figcaption><b>04 · A blossom's life as a dial</b>Bud, bloom and falling petals arranged in a ring: growth itself becomes the hand of the clock.</figcaption></figure>
+    <figure><div class="ph"><img src="assets/research/wilting.jpg" alt="Several wilting flowers"></div><figcaption><b>05 · Wilting</b>Wilting shows time passing without a single number. This is where the flower that opens and fades in my app came from.</figcaption></figure>
+    <figure><div class="ph"><img src="assets/research/fruit-circles.jpg" alt="Rings of fruit going from flower to ripe fruit"></div><figcaption><b>Extra · Ripening rings</b>Flower to fruit in a circle: the seasons as one continuous loop. This board was the inspiration for the whole app.</figcaption></figure>
   </div>
 
-  <h2>How it works</h2>
-  <div class="grid">
-    <div class="card"><h3>Today</h3><p>A 3D circuit-board flower keeps the time. Drag to turn it; tap SHOW TIME for the clock.</p></div>
-    <div class="card"><h3>Lock in</h3><p>Pull a tape (Study, Work, Cardio, Drive…) and pick a length. Its music plays while the flower grows.</p></div>
-    <div class="card"><h3>Take a break</h3><p>Swipe down during a session: the screen fades into a starry night. Resume and the light comes back.</p></div>
-    <div class="card"><h3>Library &amp; Reflect</h3><p>Every finished session is saved as a flower. Reflect shows focus time, breaks and reminders for the day and week.</p></div>
+  <h3>Are.na · visual references</h3>
+  <div class="arena-cta">
+    <p><b>Electronic everlasting flowers.</b> My mood board collects flowers made of wire, circuit boards, glass and metal: living things rebuilt as machines. They shaped the look of the flowers in Bloom OS.</p>
+    <a class="btn red" href="#arena-full">See the full board ↓</a>
+  </div>
+  <div id="arena-full">
+    <p class="muted" style="margin:0 0 12px">Grouped by theme. Hover to see each in color.</p>
+    <p style="font:600 11px/1 Inter;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 10px">Theme A · Flowers wired to machines</p>
+    <div class="gal g4 bwhover">
+      <figure><div class="ph"><img src="assets/arena/ref-01.jpg" alt="Paper lilies mounted on a mechanical stand with cables"></div><figcaption>Paper lilies on a motor and cables: the flower as a working machine.</figcaption></figure>
+      <figure><div class="ph"><img src="assets/arena/ref-02.jpg" alt="White flower cluster wired to an Arduino board"></div><figcaption>Soft forms wired to an Arduino: biology and electronics side by side.</figcaption></figure>
+      <figure><div class="ph"><img src="assets/arena/ref-03.jpg" alt="Flower with blue and yellow petals and wires"></div><figcaption>Real petals with a mechanical core and loose wires.</figcaption></figure>
+      <figure><div class="ph"><img src="assets/arena/ref-04.jpg" alt="Orchid on a stem of wires and a circuit board"></div><figcaption>An orchid growing out of cables and a small circuit board.</figcaption></figure>
+    </div>
+    <p style="font:600 11px/1 Inter;letter-spacing:.14em;text-transform:uppercase;margin:26px 0 10px">Theme B · Metal, glass and circuit petals</p>
+    <div class="gal g4 bwhover">
+      <figure><div class="ph"><img src="assets/arena/ref-05.jpg" alt="Metal and glass lilies in a stone vase"></div><figcaption>Lilies in silver and frosted glass: precious, permanent, never wilting.</figcaption></figure>
+      <figure><div class="ph"><img src="assets/arena/ref-06.jpg" alt="White orchids growing from a transparent machine"></div><figcaption>Orchids around a translucent device: the chrome look of my flowers.</figcaption></figure>
+      <figure><div class="ph"><img src="assets/arena/ref-07.jpg" alt="Flower sculpture with clear petals printed with circuit lines"></div><figcaption>Clear petals printed with circuit traces, which became my app icon.</figcaption></figure>
+      <figure><div class="ph"><img src="assets/arena/ref-08.jpg" alt="Four flower arrangements in vases on black and dark red"></div><figcaption>Arrangements on black and dark red: the bouquet and library idea.</figcaption></figure>
+    </div>
+    <p class="muted" style="font-size:12px;margin-top:14px">Reference images were collected from the web for research only; all rights belong to their original creators.</p>
+  </div>
+</div></section>
+
+<!-- 4 IDEAS -->
+<section class="ch" id="ideas"><div class="wrap">
+  <div class="chead"><span class="no">03</span><div class="t"><small>Chapter 03 · Ideas</small><h2>Five sketches, one bloom</h2></div></div>
+  <div class="ideas">
+    <div class="idea"><span class="n">01</span><div><h4>Moon Dial</h4><p>Your day is drawn as a ring of moon phases instead of hours. Each task you finish fills in one phase, from new moon to full. Unfinished work stays as a thin crescent rather than a red warning. At night the full ring shows how complete your day felt.</p></div></div>
+    <div class="idea"><span class="n">02</span><div><h4>Living Almanac</h4><p>Based on the Chinese phenology calendar, the app marks your weeks by what is growing in each season. Every study session adds one small plant to a circular almanac. Over a semester the ring fills with your own seasons. It turns long-term effort into something you can see at a glance.</p></div></div>
+    <div class="idea"><span class="n">03</span><div><h4>Ripening Ring</h4><p>A ring of fruit ripens from flower to fruit as you work through your to-do list. Each finished task ripens one piece. Skipped tasks stay green instead of rotting, so the app never punishes you. A full ring can be harvested and saved.</p></div></div>
+    <div class="idea"><span class="n">04</span><div><h4>Orchid Clock</h4><p>The clock face is a single orchid that slowly dries as a deadline gets closer. You see time running out without reading a number. Finishing the task makes the orchid fresh again. It is a gentle reminder for people who ignore notifications.</p></div></div>
+    <div class="idea chosen"><span class="n">05</span><div><h4>Bloom &amp; Wilt <span class="tag">Chosen</span></h4><p>Bloom OS uses a flower opening and wilting to break time apart. First, it does not show the time unless you ask, to ease the anxiety a clock brings. While you lock in, the flower slowly blooms beside you, so you feel company and growth. Each finished Lock in is saved in your Library as a trophy you can keep.</p></div></div>
+  </div>
+  <h3>Why I chose Bloom &amp; Wilt</h3>
+  <p style="max-width:820px">It answers my question most directly. The interviews showed guilt about breaks, stress from deadlines and a dislike of interruptions. A flower that grows with you replaces the countdown with company, and the Library turns finished focus into a collection, which gives people the sense of achievement the other ideas only hinted at. It also brings together all five cultural examples: the circle, the season, the clock face, the blossom and the wilt.</p>
+</div></section>
+
+<!-- 5 PROCESS -->
+<section class="ch" id="process"><div class="wrap">
+  <div class="chead"><span class="no">04</span><div class="t"><small>Chapter 04 · Process</small><h2>Designing by writing</h2></div></div>
+  <div class="bandimg"><img src="assets/photos/lightning-bw.jpg" alt="Historic photograph of lightning striking the Eiffel Tower"><span>v0 → v3.0</span></div>
+  <p class="lede">I designed Bloom OS by writing to an AI coding assistant: I described what I wanted, looked at what came out on my phone, and wrote again. These are the versions that came out of it, and what changed each time.</p>
+
+  <div class="ver"><div class="vn">v0<small>First &amp; second attempt · Nov</small></div><div>
+    <p>Calm, paper-white screens. A chrysanthemum that grows while you focus, chips for 15–60 minutes, and a "Take a moment to breathe" break. The second attempt let you choose your flower by season (chrysanthemum, cosmos).</p>
+    <p class="muted"><b>What changed next:</b> it looked like every other focus timer. The flower was a flat picture, and nothing rewarded you afterwards.</p>
+    <div class="strip"><img src="assets/process/v0-first.jpg" alt="First attempt screens with a chrysanthemum"><img src="assets/process/v0-second.jpg" alt="Second attempt screens with a flower picker"></div>
+  </div></div>
+
+  <div class="ver"><div class="vn">v1<small>3D flowers · Dec 1</small></div><div>
+    <p>The flower became a real 3D object you can turn with your finger. Greeting by time of day, a seasonal flower, a Lock in button, a Garden, Reminders and Reflect tabs.</p>
+    <p class="muted"><b>What changed next:</b> warmer and more personal, but the soft green look did not feel like "me", and the time was still the centre of the screen.</p>
+    <div class="strip">
+      <img src="assets/process/v1-01.jpg" alt="Version 1 screen"><img src="assets/process/v1-02.jpg" alt="Version 1 screen"><img src="assets/process/v1-03.jpg" alt="Version 1 screen"><img src="assets/process/v1-04.jpg" alt="Version 1 screen"><img src="assets/process/v1-05.jpg" alt="Version 1 screen"><img src="assets/process/v1-06.jpg" alt="Version 1 screen"><img src="assets/process/v1-07.jpg" alt="Version 1 screen"><img src="assets/process/v1-08.jpg" alt="Version 1 screen"><img src="assets/process/v1-09.jpg" alt="Version 1 screen"><img src="assets/process/v1-10.jpg" alt="Version 1 screen"><img src="assets/process/v1-11.jpg" alt="Version 1 screen"><img src="assets/process/v1-12.jpg" alt="Version 1 screen">
+    </div>
+  </div></div>
+
+  <div class="ver"><div class="vn">v2.0<small>Electronic flowers · Dec 1</small></div><div>
+    <p>The big shift: flowers became electronic everlasting flowers in metal and glass, inspired by my Are.na board. Lock in became "Pick a tape": each task is a cassette with its own music.</p>
+    <p class="muted"><b>What changed next:</b> the concept clicked, but the grey studio look was too quiet. I wanted it bolder and darker.</p>
+    <div class="strip">
+      <img src="assets/process/v2-01.jpg" alt="Version 2 screen"><img src="assets/process/v2-02.jpg" alt="Version 2 screen"><img src="assets/process/v2-03.jpg" alt="Version 2 screen"><img src="assets/process/v2-04.jpg" alt="Version 2 screen"><img src="assets/process/v2-05.jpg" alt="Version 2 screen"><img src="assets/process/v2-06.jpg" alt="Version 2 screen"><img src="assets/process/v2-07.jpg" alt="Version 2 screen">
+    </div>
+  </div></div>
+
+  <div class="ver"><div class="vn red">v3.0<small>Cyber · Dec 2 · now</small></div><div>
+    <p>A dark "Bloom OS" with a chrome circuit flower on Today. Key prompts (translated from Chinese) and what each one changed:</p>
+    <p class="prompt">"Make the tab bar feel like sliding liquid, and keep only the SHOW TIME button."</p><p class="res">→ A glass drop slides between tabs; the time is hidden until you ask for it.</p>
+    <p class="prompt">"Put the title on the left exactly like my reference."</p><p class="res">→ The bold BLOOM.OS wordmark in Montserrat.</p>
+    <p class="prompt">"The background turned white. Use high saturation that echoes the home page."</p><p class="res">→ Every page went dark, with full-screen color backgrounds behind glass cards.</p>
+    <p class="prompt">"The pop-ups are too white. Make them fluorescent pink with white text, and where is the tutorial for the gestures?"</p><p class="res">→ Pink pop-ups and a "?" button that explains swipe and double-tap.</p>
+    <p class="prompt">"Forget the sleep pod. Just let the screen go dark and turn into night."</p><p class="res">→ Taking a break now fades the screen into a starry night; resuming brings the light back.</p>
+    <p class="prompt">"Green circuit-board lines that form a flower. Simpler, on black."</p><p class="res">→ The final app icon.</p>
+    <p class="prompt">"The flower is a bit too big."</p><p class="res">→ The Today flower was scaled down, then fixed so its petals are never cut off.</p>
+    <div class="strip">
+      <img src="assets/screen-today.jpg" alt="Version 3 Today screen"><img src="assets/screen-lockin.jpg" alt="Version 3 Lock in screen"><img src="assets/screen-library.jpg" alt="Version 3 Library screen"><img src="assets/screen-reflect.jpg" alt="Version 3 Reflect screen">
+    </div>
+  </div></div>
+</div></section>
+
+<!-- 6 THE APP -->
+<section class="ch paper" id="app"><div class="wrap">
+  <div class="chead"><span class="no">05</span><div class="t"><small>Chapter 05 · The App</small><h2>One Lock in, start to finish</h2></div></div>
+  <div class="appgrid">
+    <video src="assets/demo.mp4" poster="assets/demo-poster.jpg" controls playsinline preload="metadata" aria-label="Screen recording of one complete Lock in in Bloom OS"></video>
+    <div>
+      <p class="lede" style="color:#111">Pick a tape, lock in, and watch the flower open while its music plays. Swipe down for a break under the night sky. When the session ends, the flower is saved to your Library.</p>
+      <div class="btns"><a class="btn red" href="app/">Open the live demo →</a></div>
+      <div class="qr"><div id="qr" aria-label="QR code that opens the live demo"></div><p class="muted" style="margin:0">Scan with your phone camera to open the demo. In Safari, tap <b>Share → Add to Home Screen</b> to use it full screen like an app.</p></div>
+      <div class="shots">
+        <img src="assets/screen-today.jpg" alt="Today"><img src="assets/screen-lockin.jpg" alt="Lock in"><img src="assets/screen-library.jpg" alt="Library"><img src="assets/screen-reflect.jpg" alt="Reflect">
+      </div>
+    </div>
   </div>
 
-  <h2>Try it on your phone</h2>
-  <ol class="steps">
-    <li>Open <a href="app/">the app</a> in Safari on iPhone.</li>
-    <li>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
-    <li>Open Bloom OS from the Home Screen: it runs full screen.</li>
-  </ol>
-  <p style="color:var(--ink-2);font-size:14px;margin-top:12px">Everything is saved only in your own browser. Nothing is sent anywhere.</p>
+  <h3>Icon &amp; wordmark explorations</h3>
+  <div class="explore">
+    <figure><div class="ph" style="background:#2a2422"><img src="assets/icon-old.png" alt="Early bloomin icon: letters as flowers in a white vase" style="width:78%;height:auto"></div><figcaption><b>Icon · early</b>"bloomin": letters growing out of a vase. Friendly, but too busy at icon size.</figcaption></figure>
+    <figure><div class="ph"><img src="assets/apple-touch-icon.png" alt="Final icon: green circuit traces forming a flower on black" style="width:60%;height:auto;border-radius:22%"></div><figcaption><b>Icon · final</b>Circuit traces form five petals, with gold solder pads. Simplified after versions with a flower chip and mint tubes.</figcaption></figure>
+    <figure><div class="ph" style="flex-direction:column;gap:14px"><span class="serif wm" style="color:#ddd">Bloom Clock</span><span class="wm" style="font-family:Inter;font-weight:600;color:#bbb;font-size:26px">bloomin</span><span class="wm" style="font:800 40px/1 Montserrat,sans-serif;color:#fff">BLOOM<span style="color:var(--acc)">.OS</span></span></div><figcaption><b>Wordmark</b>From a quiet serif "Bloom Clock", to "bloomin", to the bold BLOOM.OS of version 3.0.</figcaption></figure>
+  </div>
+</div></section>
 
-  <h2>Demo video</h2>
-  <div class="video">Screen recording coming soon.</div>
+<!-- 7 REFLECTION -->
+<section class="ch" id="reflection"><div class="wrap">
+  <div class="chead"><span class="no">06</span><div class="t"><small>Chapter 06 · Reflection &amp; Credits</small><h2>What bloomed, what wilted</h2></div></div>
+  <div class="refl">
+    <div class="card"><h4>What worked</h4><p>Hiding the time and letting a flower grow instead made Lock in feel calmer and more rewarding. Tapes with their own music made starting a session fun, and the Library gives every session a trophy to keep. Designing by writing let me try three full versions in a short time.</p></div>
+    <div class="card"><h4>What did not</h4><p>If I had more time, the UI needs another full pass: right now it is not as beautiful as I want. Some screens still feel crowded, and the look changed so often that a few details do not match yet.</p></div>
+    <div class="card"><h4>What I would do next</h4><p>Redesign the UI and keep updating this website so it becomes more creative. I also want to keep adding new types of electronic everlasting flowers: there are eight now, and I will keep growing the collection.</p></div>
+  </div>
 
-  <footer>
-    Designed by Jean X for DES112. Built with HTML, CSS, JavaScript and <a href="https://threejs.org">three.js</a>, with help from Claude Code (AI). See the <a href="https://github.com/des112-f26/des112-bloom-os#readme">README</a> for credits and how AI was used.
-  </footer>
-</div>
+  <h3>How I used AI</h3>
+  <p style="max-width:860px">I built Bloom OS with Claude Code, Anthropic's AI coding assistant. I came up with the question, the research, the concept and the visual direction, and I made every design decision. I wrote what I wanted in plain words (often in Chinese), checked each version on my phone, and asked for changes until it matched my idea. The AI wrote and edited the HTML, CSS and JavaScript, built the 3D flowers, fixed bugs I found, and helped publish the app and this site on GitHub Pages. It also helped draft text on this page from my notes, which I then edited.</p>
+
+  <div class="links">
+    <a class="btn solid" href="https://github.com/des112-f26/des112-bloom-os">GitHub repo →</a>
+    <a class="btn" href="#arena-full">Are.na board →</a>
+    <a class="btn" href="app/">Live demo →</a>
+  </div>
+
+  <h3>Credits</h3>
+  <ul class="credits muted">
+    <li>Design, research and concept: Jean X</li>
+    <li>Built with HTML, CSS and JavaScript; 3D with <a href="https://threejs.org">three.js</a> (MIT License); fonts from Google Fonts (Anton, Cormorant Garamond, Inter, Montserrat; SIL Open Font License)</li>
+    <li>Hero photo: <a href="https://commons.wikimedia.org/wiki/File:Lily_(41187088220).jpg">"Lily"</a> by Johan Neven, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, converted to black and white</li>
+    <li>Process photo: <a href="https://commons.wikimedia.org/wiki/File:Lightning_striking_the_Eiffel_Tower_-_NOAA.jpg">"Lightning striking the Eiffel Tower"</a> by Gabriel Loppé (1902), public domain</li>
+    <li>Research and Are.na images: collected references, rights belong to their original creators</li>
+    <li>Interview participants: five people who kindly shared their time, kept anonymous</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">BLOOM.OS · Jean X · DES112</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  (function () {
+    var el = document.getElementById('qr');
+    var url = new URL('app/', location.href).href;
+    if (location.protocol === 'file:') url = 'https://des112-f26.github.io/des112-bloom-os/app/';
+    try { var q = qrcode(0, 'M'); q.addData(url); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+    catch (e) { el.textContent = url; }
+  })();
+</script>
 </body>
 </html>
