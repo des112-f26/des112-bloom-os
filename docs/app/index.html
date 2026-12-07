@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Bloom OS">
+<meta name="apple-mobile-web-app-title" content="Bloomin">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../assets/apple-touch-icon.png">
-<title>Bloom OS</title>
+<title>Bloomin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1525,7 +1525,7 @@ html body.focus-live #focus[data-state="break"] .actions .btn{background:rgba(14
 <!-- ================= Today (Daily Flower) ================= -->
 <section class="screen px" data-screen="today" id="today">
   <header class="px-top">
-    <div><p class="px-brand">BLOOM<span>.OS</span></p><p class="px-line" id="pxLine">DEC 01 / SYS ONLINE</p></div>
+    <div><p class="px-brand">BLOOM<span>IN</span></p><p class="px-line" id="pxLine">DEC 01 / SYS ONLINE</p></div>
     <button class="px-sq" data-go="prefs" aria-label="Settings"><span data-icon="sliders" data-size="18"></span></button>
   </header>
   <div class="px-poster" id="todayCard">
@@ -1700,7 +1700,7 @@ html body.focus-live #focus[data-state="break"] .actions .btn{background:rgba(14
 
   <p class="eyebrow set-title">Reminders</p>
   <div class="glass set-group">
-    <div class="set-row"><div class="lab">Notifications<small>In-app alerts while Bloom Clock is open</small></div><button class="switch" data-set="notify" aria-label="Notifications"></button></div>
+    <div class="set-row"><div class="lab">Notifications<small>In-app alerts while Bloomin is open</small></div><button class="switch" data-set="notify" aria-label="Notifications"></button></div>
     <div class="set-row"><div class="lab">Alert style<small>Vibration is simulated in this prototype</small></div><div class="seg" data-set="alertStyle"><button data-v="sound">Sound</button><button data-v="vibrate">Vibrate</button><button data-v="silent">Silent</button></div></div>
   </div>
 
@@ -1721,7 +1721,7 @@ html body.focus-live #focus[data-state="break"] .actions .btn{background:rgba(14
 
   <p class="eyebrow set-title">Help</p>
   <div class="glass set-group">
-    <div class="set-row"><div class="lab">Welcome guide<small>How Bloom Clock works, in five steps</small></div><button class="pill" id="replayGuide">Show again</button></div>
+    <div class="set-row"><div class="lab">Welcome guide<small>How Bloomin works, in five steps</small></div><button class="pill" id="replayGuide">Show again</button></div>
   </div>
 
   <p class="eyebrow set-title">Prototype preview</p>
@@ -1800,14 +1800,14 @@ html body.focus-live #focus[data-state="break"] .actions .btn{background:rgba(14
 </div>
 
 <div class="onb" id="onb" role="dialog" aria-modal="true" aria-labelledby="onbTitle0">
-  <div class="onb-top"><p class="eyebrow">Bloom Clock · focus that blooms</p><button class="link" id="onbSkip">Skip</button></div>
+  <div class="onb-top"><p class="eyebrow">Bloomin · focus that blooms</p><button class="link" id="onbSkip">Skip</button></div>
 
   <div class="onb-step on" data-step="0">
     <div class="onb-demo" id="onbDemo1"></div>
     <div class="onb-text">
       <span class="onb-tag"><span data-icon="bud" data-size="14"></span>Focus</span>
       <h2 class="title" id="onbTitle0">Lock in to grow a bloom.</h2>
-      <p class="body">Bloom Clock is a focus timer. Pull a tape for what you are doing (study, a workout, a drive) and pick a time. Its music plays while a new bud opens.</p>
+      <p class="body">Bloomin is a focus timer. Pull a tape for what you are doing (study, a workout, a drive) and pick a time. Its music plays while a new bud opens.</p>
     </div>
   </div>
   <div class="onb-step" data-step="1">
@@ -4706,7 +4706,7 @@ const Deck = {
   insert(t) {
     if (settings.reduceMotion) return;
     const d = document.createElement('div'); d.className = 'deck'; d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = `<div class="deck-unit"><div class="cass"><span class="cass-lab">${esc(t.name)}</span><i class="reel"></i><i class="reel r2"></i><span class="cass-win"></span></div><div class="deck-face"><span class="deck-mouth"></span><span class="deck-led"></span><span class="deck-name">BLOOM · DECK</span></div></div>`;
+    d.innerHTML = `<div class="deck-unit"><div class="cass"><span class="cass-lab">${esc(t.name)}</span><i class="reel"></i><i class="reel r2"></i><span class="cass-win"></span></div><div class="deck-face"><span class="deck-mouth"></span><span class="deck-led"></span><span class="deck-name">BLOOMIN · DECK</span></div></div>`;
     document.body.appendChild(d); setTimeout(() => d.remove(), 1900);
   }
 };

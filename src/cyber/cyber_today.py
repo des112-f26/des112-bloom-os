@@ -74,7 +74,7 @@ s = s.replace('>Chrome Rose<small>', '>Circuit Peony<small>')
 m = re.search(r'<section class="screen" data-screen="today" id="today">.*?</section>', s, re.S); assert m
 s = s.replace(m.group(0), '''<section class="screen px" data-screen="today" id="today">
   <header class="px-top">
-    <div><p class="px-brand">BLOOM<span>.OS</span></p><p class="px-line" id="pxLine">DEC 01 / SYS ONLINE</p></div>
+    <div><p class="px-brand">BLOOM<span>IN</span></p><p class="px-line" id="pxLine">DEC 01 / SYS ONLINE</p></div>
     <button class="px-sq" data-go="prefs" aria-label="Settings"><span data-icon="sliders" data-size="18"></span></button>
   </header>
   <div class="px-poster" id="todayCard">
@@ -277,5 +277,9 @@ rep("    WateringAnimation.dryBeads(); $('#focus').classList.remove('reveal');",
 css = open(os.path.join(here, 'cyber_today.css')).read()
 rep('</style>\n</head>', css + '</style>\n</head>')
 s = s.replace('<title>Bloom Clock Electric</title>', '<title>Bloom Clock Cyber</title>', 1)
+# v23: the app is named Bloomin in everything the user reads
+for _a in ('while Bloom Clock is open', 'How Bloom Clock works', 'Bloom Clock · focus that blooms', 'Bloom Clock is a focus timer', 'BLOOM · DECK'):
+    assert _a in s, _a
+    s = s.replace(_a, _a.replace('Bloom Clock', 'Bloomin').replace('BLOOM · DECK', 'BLOOMIN · DECK'))
 open(os.path.join(root, 'cyber.html'), 'w').write(s)
 print('ok', len(s))

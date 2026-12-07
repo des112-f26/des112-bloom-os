@@ -1,4 +1,4 @@
-# Bloom OS
+# Bloomin
 
 A focus timer where every session grows a flower. Made for DES112.
 
