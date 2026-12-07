@@ -1505,6 +1505,10 @@ html body.focus-live #focus[data-state="break"] .actions .btn{background:rgba(14
 /* v21b: the flower canvas reaches past both screen edges (same centre), so petals are never cut by its edge */
 #today.px .px-poster .flower-stage{left:-18%!important;width:176%!important}
 
+/* v24: the current time, always visible, in the old SHOW TIME pill's place */
+#today .px-now{margin:6px 0 0;min-height:40px;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  font:800 34px/1 Montserrat,var(--f-sans,sans-serif);letter-spacing:.01em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+
 /* ===== site: on a desktop the app sits at exactly 390x844 on a plain white page (easy to restyle later) ===== */
 @media (min-width:521px){
   :root{--frame-h:844px;--app-h:844px;--page-bg:#ffffff}
@@ -1541,7 +1545,7 @@ html body.focus-live #focus[data-state="break"] .actions .btn{background:rgba(14
       <h1 class="sr-only">Today</h1>
       <div class="px-state"><span id="pxState">EVENING / FADING</span><span class="time-big num" id="timeBig" hidden></span></div>
       <div class="px-life" id="pxLife" aria-label="Day progress"></div>
-      <button class="px-show" id="revealBtn" aria-pressed="false"><span id="revealLabel">SHOW TIME</span></button>
+      <p class="px-now num" id="pxNow" aria-live="off"></p><button id="revealBtn" hidden aria-pressed="false"><span id="revealLabel"></span></button>
     </div>
   </div>
   <div hidden><p id="todayDate"></p><p id="greeting"></p><span id="phase"></span><i id="phaseDot"></i><button id="flowerName"></button><button id="wakeNote"></button>
@@ -3579,8 +3583,8 @@ function pxAccent(ref) {
   ['--g1', '--g2', '--g3', '--acc'].forEach((v, i) => { t.style.setProperty(v, c(set[i])); document.documentElement.style.setProperty(v, c(set[i])); });
 }
 function pxCycle(p, awake) {
-  if (!awake) return 'NIGHT / DORMANT';
-  return p < .16 ? 'MORNING / OPENING' : p < .3 ? 'MIDDAY / FULL BLOOM' : p < .58 ? 'AFTERNOON / DRAWING IN' : p < .84 ? 'EVENING / FADING' : 'LATE / DIMMING';
+  if (!awake) return 'NIGHT';
+  return p < .16 ? 'MORNING' : p < .3 ? 'MIDDAY' : p < .58 ? 'AFTERNOON' : p < .84 ? 'EVENING' : 'LATE';
 }
 function pxToday(now, p, awake) {
   const e = typeof homeEntry === 'function' ? homeEntry() : null;
@@ -3663,7 +3667,7 @@ const Today = {
     $('#phase').textContent = phaseText(p, awake) + (previewP != null ? ' (preview)' : '');
     $('#phaseDot').style.background = !awake ? 'var(--ink-3)' : p < .3 ? 'var(--sage)' : 'var(--pink)';
     $('#flowerName').textContent = `${flowerName(currentSpecies())} · Change`; setMode(!awake);
-    $('#timeBig').hidden = !settings.revealTime; $('#timeBig').textContent = clock(now);
+    $('#timeBig').hidden = true; $('#pxNow').textContent = clock(now);
     $('#revealBtn').classList.toggle('on', settings.revealTime); $('#revealBtn').setAttribute('aria-pressed', settings.revealTime);
     $('#revealLabel').textContent = settings.revealTime ? 'HIDE TIME' : 'SHOW TIME';
     // focus tile

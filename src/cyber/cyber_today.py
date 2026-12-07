@@ -274,6 +274,14 @@ rep("""  play(done) {
 rep("$('#focusEyebrow').textContent = 'Cooling break';", "$('#focusEyebrow').textContent = 'Night rest';")
 rep('<span data-icon="drop" data-size="18"></span>Cool down &amp; take a break</button>', '<span data-icon="drop" data-size="18"></span>Take a break</button>')
 rep("    WateringAnimation.dryBeads(); $('#focus').classList.remove('reveal');", "    WateringAnimation.dryBeads(); $('#focus').classList.remove('reveal'); $('#focus').classList.add('pod-opening'); clearTimeout(Focus.podT); Focus.podT = setTimeout(() => $('#focus').classList.remove('pod-opening'), 1400);")
+# ---------- v24: Today keeps the day bar, the label is just the part of day, and the time is always shown where SHOW TIME was ----------
+rep("""  return p < .16 ? 'MORNING / OPENING' : p < .3 ? 'MIDDAY / FULL BLOOM' : p < .58 ? 'AFTERNOON / DRAWING IN' : p < .84 ? 'EVENING / FADING' : 'LATE / DIMMING';""",
+    """  return p < .16 ? 'MORNING' : p < .3 ? 'MIDDAY' : p < .58 ? 'AFTERNOON' : p < .84 ? 'EVENING' : 'LATE';""")
+rep("  if (!awake) return 'NIGHT / DORMANT';", "  if (!awake) return 'NIGHT';")
+rep('<button class="px-show" id="revealBtn" aria-pressed="false"><span id="revealLabel">SHOW TIME</span></button>',
+    '<p class="px-now num" id="pxNow" aria-live="off"></p><button id="revealBtn" hidden aria-pressed="false"><span id="revealLabel"></span></button>')
+rep("    $('#timeBig').hidden = !settings.revealTime; $('#timeBig').textContent = clock(now);",
+    "    $('#timeBig').hidden = true; $('#pxNow').textContent = clock(now);")
 css = open(os.path.join(here, 'cyber_today.css')).read()
 rep('</style>\n</head>', css + '</style>\n</head>')
 s = s.replace('<title>Bloom Clock Electric</title>', '<title>Bloom Clock Cyber</title>', 1)

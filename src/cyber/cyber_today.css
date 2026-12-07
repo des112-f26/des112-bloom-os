@@ -423,3 +423,7 @@ html body.focus-live #focus[data-state="break"] .actions .btn{background:rgba(14
 #today .px-orbit{width:104%}
 /* v21b: the flower canvas reaches past both screen edges (same centre), so petals are never cut by its edge */
 #today.px .px-poster .flower-stage{left:-18%!important;width:176%!important}
+
+/* v24: the current time, always visible, in the old SHOW TIME pill's place */
+#today .px-now{margin:6px 0 0;min-height:40px;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  font:800 34px/1 Montserrat,var(--f-sans,sans-serif);letter-spacing:.01em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(0,0,0,.5)}
