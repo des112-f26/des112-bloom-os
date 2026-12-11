@@ -1,0 +1,11 @@
+<!doctype html><body><pre id="log"></pre><script>
+// pulls N evenly spaced full frames from each video and saves them as PNG for the cut-out step
+const Q=new URLSearchParams(location.search),T0=+(Q.get('t0')||0),T1=+(Q.get('t1')||1),DIR=Q.get('dir')||'frames',N=48, names=(new URLSearchParams(location.search).get('n')||'rose,peony,epiphyllum,bloom,plumeria').split(',');
+const log=t=>{document.getElementById('log').textContent+=t+'\n'};
+(async()=>{for(const n of names){const v=document.createElement('video');v.muted=true;v.src=URL.createObjectURL(await (await fetch(n+'.webm')).blob());v.preload='auto';
+ await new Promise(r=>v.onloadeddata=r);const k=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight));
+ const c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);const x=c.getContext('2d');
+ for(let i=0;i<N;i++){v.currentTime=Math.min(v.duration-.05,v.duration*(T0+(T1-T0)*i/(N-1)));await new Promise(r=>v.onseeked=r);x.drawImage(v,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/png'));await fetch('/save?path=_lab/v4raw/'+DIR+'/'+n+'/f'+String(i).padStart(3,'0')+'.png',{method:'POST',body:b});}
+ log(n+' '+c.width+'x'+c.height+' '+v.duration.toFixed(1))}document.title='done'})();
+</script>
