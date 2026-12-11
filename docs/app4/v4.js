@@ -10,7 +10,7 @@
   };
   const LABEL = { today: 'Today', garden: 'Library', focus: 'Focus', reminders: 'Reminder', reflect: 'Reflect' };
   const accOf = ref => (REAL[kindOf(ref)] || REAL.alstro).acc;
-  const setAcc = window.setAcc = c => document.documentElement.style.setProperty('--v4acc', c);
+  const setAcc = window.setAcc = () => {};   // black and white: only the flowers and the Reflect chart carry colour
 
   /* tab bar */
   const tabs = $('#tabs'); tabs.classList.add('v4tabs');
@@ -22,7 +22,7 @@
   /* Today: retro poster */
   const T = $('#today'); T.classList.add('v4on');
   const t = document.createElement('div'); t.className = 'v4t';
-  t.innerHTML = '<h2 class="v4-word" aria-hidden="true">BLOOMIN</h2><p class="v4-date" id="v4Date"></p><div class="v4-stage" id="v4Stage"></div><p class="v4-phase" id="v4Phase"></p><p class="v4-time num" id="v4Time"></p><p class="v4-name" id="v4Name"></p>';
+  t.innerHTML = '<h2 class="v4-word" aria-hidden="true">BLOOMIN</h2><p class="v4-date" id="v4Date"></p><div class="v4-stage" id="v4Stage"></div><p class="v4-time num" id="v4Time"></p>';
   T.appendChild(t);
   $('#v4Stage').appendChild($('#today .flower-stage'));
   const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -31,10 +31,6 @@
     const d = new Date(), sp = currentSpecies(), f = REAL[kindOf(sp)];
     $('#v4Date').innerHTML = `${MON[d.getMonth()]} <b>${String(d.getDate()).padStart(2, '0')}</b>`;
     $('#v4Time').textContent = fmt(d);
-    let p = .5, awake = true; try { ({ p, awake } = dayProgress(d)); } catch {}
-    $('#v4Phase').innerHTML = `${typeof pxCycle === 'function' ? pxCycle(p, awake) : ''}<i style="--p:${Math.round(clamp(p) * 100)}%"></i>`;
-    $('#v4Name').innerHTML = `${f.name}<small>${f.latin}</small>`;
-    setAcc(f.acc);
   }
   setInterval(() => { if (screen === 'today') paintToday(); }, 15000);
   // swipe anywhere: the flower bends like wind, then springs back
@@ -157,17 +153,17 @@
     let rows = '', h = 0;
     const gap = (a, b) => { const n = b - a; if (n <= 0) return ''; const key = `${a}-${b}`;
       if (open.has(key)) return Array.from({ length: n }, (_, i) => `<div class="v4h"><span class="t">${hm(a + i)}</span><i class="dot"></i></div>`).join('');
-      return `<div class="v4gap"><span class="t">${hm(a)}<br>to<br>${hm(b - 1).replace(/(\d+)/, '$1:59')}</span><i class="dot"></i><span class="z">💤 ${n} empty hour${n > 1 ? 's' : ''} hidden</span><button class="x" data-open="${key}">Expand</button></div>`; };
+      return `<div class="v4gap"><span class="t">${hm(a)}<br>to<br>${hm(b - 1).replace(/(\d+)/, '$1:59')}</span><i class="dot"></i><span class="z"><i class="zz">z<sup>z</sup></i> ${n} empty hour${n > 1 ? 's' : ''} hidden</span><button class="x" data-open="${key}">Expand</button></div>`; };
     for (const a of anchors) {
       if (a.h > h) rows += gap(h, a.h);
       if (a.now) rows += `<div class="v4now"><span>NOW · ${clock(new Date())}</span><i></i></div>`;
       else {
         const r = a.r, d = new Date(r.due), left = r.due - now, tp = r.plan ? tapeById(r.plan.tapeId) : null;
-        const cd = !r.done && left > 0 ? `<span class="cd">⌛ ${left > 3600000 ? Math.floor(left / 3600000) + 'h ' : ''}${Math.floor(left / 60000) % 60}m</span>` : '';
+        const cd = !r.done && left > 0 ? `<span class="cd">in ${left > 3600000 ? Math.floor(left / 3600000) + 'h ' : ''}${Math.floor(left / 60000) % 60}m</span>` : '';
         rows += `<div class="v4item"><span class="t">${clock(d)}</span><i class="dot${r.done ? ' done' : ''}"></i>
           <div class="rem v4card${r.done ? ' done' : ''}${r.plan ? ' plan' : ''}" data-id="${r.id}" style="--tc:${tp ? (tp.color || 'var(--v4acc)') : 'var(--v4acc)'}">
-            <span class="ic">${r.plan ? '▶' : '🔔'}</span>
-            <button class="txt" data-edit><div class="tt">${esc(r.title)}</div><div class="mt">🕑 ${clock(d)}${r.plan ? ` · ${esc(tp.name)} · ${r.plan.min} min` : ''} ${cd}</div></button>
+            <span class="ic">${r.plan ? icon('bud', 16) : icon('bell', 16)}</span>
+            <button class="txt" data-edit><div class="tt">${esc(r.title)}</div><div class="mt">${clock(d)}${r.plan ? ` · ${esc(tp.name)} · ${r.plan.min} min` : ''} ${cd}</div></button>
             <button class="check" data-check aria-label="${r.done ? 'Mark not done' : 'Mark done'}">${icon('check', 16)}</button>
             ${r.plan && !r.done ? `<button class="v4btn v4start" data-start="${r.id}">Start lock in →</button>` : ''}
           </div></div>`;

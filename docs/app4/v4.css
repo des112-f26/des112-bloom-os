@@ -261,3 +261,108 @@ body:not([data-scr=focus]) .lq-fade,body.focus-live .lq-fade{opacity:0!important
 #device#device#device#device#device#device#device #v4auth .pill.dark{color:#fff!important}
 #device#device#device#device#device#device#device #v4auth input{background:transparent!important;border:0!important;border-bottom:2px solid var(--v4ink)!important;border-radius:0!important;box-shadow:none!important}
 #device#device#device#device#device#device#device #v4auth .pill.go{background:transparent!important;color:var(--v4ink)!important;border:2px solid var(--v4ink)!important;box-shadow:none!important;width:100%}
+
+/* ===================== black and white, line style =====================
+   Colour stays only in the flowers and in the Daily Reflection chart. */
+:root{--v4acc:#161412!important;--acc:#161412!important;--g1:#161412!important;--g2:#161412!important;--g3:#161412!important}
+/* no coloured offset shadows: plain lines */
+.v4-time,.v4tag,.v4days button.on{box-shadow:none!important}
+#device#device#device#device :is(#reflect,#reminders,#prefs,#garden,#bouquet) :is(.glass,.donut-card,.day-row,.card,.empty){box-shadow:none!important;border-width:1.4px!important}
+#device#device#device#device .v4card,#device#device#device#device .v4card.plan{box-shadow:none!important;border-width:1.4px!important}
+.v4item .dot{box-shadow:none!important}
+.v4days button i{background:var(--v4ink)!important}
+/* toasts: paper card with a line, no pink */
+#device#device#device#device .toast,#toast{background:#fffdf8!important;color:var(--v4ink)!important;border:1.4px solid var(--v4ink)!important;box-shadow:0 10px 24px -16px rgba(0,0,0,.4)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#device#device#device#device#device#device#device #toast *{color:var(--v4ink)!important}
+/* the grow light: white light, no colour. lit icon = outline, the rest = black silhouettes */
+.v4lamp b{background:linear-gradient(rgba(22,20,18,.13),transparent 92%)!important;opacity:1!important}
+.v4lamp u{background:#fff!important;box-shadow:0 0 10px 3px rgba(255,255,255,.95),0 0 2px 1px rgba(22,20,18,.25)!important}
+#tabs.v4tabs button.on svg.v4i{fill:#fffdf8!important;stroke:var(--v4ink);stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(255,255,255,.95))!important}
+#tabs.v4tabs button.on{color:var(--v4ink)!important}
+#device#device#device#device#device#device#device #tabs.v4tabs button{color:var(--v4ink)!important}
+/* Google logo in grey */
+#v4auth [data-demo="Google"] svg{filter:grayscale(1) brightness(.2)}
+/* focus: progress ring in ink; rest = a plain black night */
+.v4prog circle.on{stroke:var(--v4ink)!important}
+body.focus-live #focus[data-state=break],body.focus-live #focus[data-state=watering]{background:#060606!important}
+body.focus-live #focus[data-state=break] .e-flower .rf img,body.focus-live #focus[data-state=watering] .e-flower .rf img{filter:brightness(0) drop-shadow(0 0 1px rgba(255,255,255,.45))!important}
+:root{--v4paper:#f6f5f2!important}
+
+/* ---------- Lock in: white with black lines (the 3D tapes themselves are untouched) ---------- */
+body[data-scr=focus] .backdrop{opacity:0!important}
+body[data-scr=focus],body[data-scr=focus] :is(.device-scroll,#device){background:var(--v4paper)!important}
+#device#device#device#device #focus{background:var(--v4paper)!important}
+#device#device#device#device#device#device#device #focus > header :is(.eyebrow,.title,p,h1){color:var(--v4ink)!important}
+#device#device#device#device#device#device#device #focus .title{font:600 italic 40px/1 var(--v4serif)!important}
+#device#device#device#device#device#device#device #focus :is(#focusToday,.small){color:var(--v4ink)!important}
+#device#device#device#device#device#device#device #focus [class*=new-tape],#device#device#device#device#device#device#device #focus #newTape{background:transparent!important;border:1.4px dashed var(--v4ink)!important;color:var(--v4ink)!important}
+#device#device#device#device#device#device#device #focus [class*=new-tape] *,#device#device#device#device#device#device#device #focus #newTape *{color:var(--v4ink)!important}
+/* album */
+#device#device#device#device #album,#device#device#device#device #album .album-in{background:var(--v4paper)!important}
+#device#device#device#device#device#device#device #album :is(h2,p,span,b,button,label,.eyebrow,.title){color:var(--v4ink)!important}
+#device#device#device#device #album .album-cover{filter:grayscale(1)}
+#device#device#device#device #album .icon-btn{background:transparent!important;border:1.4px solid var(--v4ink)!important}
+#device#device#device#device #album #albumTracks > *{border-color:rgba(22,20,18,.15)!important;background:transparent!important}
+#device#device#device#device #album #albumTracks button:is([class*=play],[aria-label*=lay]),#device#device#device#device #album #albumTracks .play{background:transparent!important;border:1.4px solid var(--v4ink)!important}
+#device#device#device#device #album .chip{background:transparent!important;border:1.4px solid var(--v4ink)!important;color:var(--v4ink)!important;box-shadow:none!important}
+#device#device#device#device#device#device#device #album .chip.on{background:var(--v4ink)!important;color:#fff!important}
+#device#device#device#device :is(#album .sound-rows,#soundPop){background:transparent!important;border:1.4px solid var(--v4ink)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#device#device#device#device :is(#album,#soundPop) .switch{background:rgba(22,20,18,.15)!important;border:0!important}
+#device#device#device#device :is(#album,#soundPop) .switch.on,#device#device#device#device :is(#album,#soundPop) .switch[aria-pressed=true],#device#device#device#device :is(#album,#soundPop) .switch[aria-checked=true]{background:var(--v4ink)!important}
+#device#device#device#device :is(#album,#soundPop) input[type=range]{accent-color:var(--v4ink);filter:grayscale(1)}
+#device#device#device#device#device#device#device #album #startBtn{background:var(--v4ink)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+#device#device#device#device#device#device#device #album #tapeRemove{background:transparent!important;color:var(--v4ink)!important}
+/* running: tape thumbnail + ? in black and white */
+#device#device#device#device #focus .mini-album{filter:grayscale(1)}
+#device#device#device#device #focus .cy-help{background:var(--v4ink)!important;color:#fff!important}
+#device#device#device#device#device#device#device #focus .cy-helppop{background:#fffdf8!important;border:1.4px solid var(--v4ink)!important;box-shadow:none!important}
+#device#device#device#device#device#device#device #focus .cy-helppop *{color:var(--v4ink)!important}
+#device#device#device#device #focus :is(.coach-ring,.coach *){border-color:var(--v4ink)!important}
+#device#device#device#device#device#device#device #album .trk .pp{background:transparent!important;border:1.4px solid var(--v4ink)!important;box-shadow:none!important;color:var(--v4ink)!important}
+#device#device#device#device#device#device#device #album .trk .pp svg,#device#device#device#device#device#device#device #album .trk .pp path{fill:var(--v4ink)!important;stroke:var(--v4ink)!important}
+#device#device#device#device #album .trk{background:transparent!important}
+#device#device#device#device :is(#album,#soundPop,#prefs) input[type=range]{filter:grayscale(1) invert(1)!important}
+#device#device#device#device#device#device#device#device .v4tag :is(small,b){color:#fff!important}
+#device#device#device#device#device#device#device#device .v4strip button:not(.on) span{color:#fff!important}
+#reflect [style*="--c:#CDF564"]{--c:#C9BEE6!important}
+#reflect [style*="--c:#9BF0E1"]{--c:#B8D8C3!important}
+#reflect [style*="--c:#F037A5"]{--c:#F4B9A6!important}
+#reflect [style*="--c:#FF4632"]{--c:#A9C2E8!important}
+#reflect [style*="--c:#6A4BFF"]{--c:#EBA3AE!important}
+#device#device#device#device#device#device#device #reflect .stat:nth-child(1){--sc:#C9BEE6}
+#device#device#device#device#device#device#device #reflect .stat:nth-child(2){--sc:#B8D8C3}
+#device#device#device#device#device#device#device #reflect .stat:nth-child(3){--sc:#F4B9A6}
+#device#device#device#device#device#device#device #reflect .stat:nth-child(4){--sc:#A9C2E8}
+#device#device#device#device#device#device#device #reflect .stat span::before{background:var(--sc)!important;border-color:var(--sc)!important}
+#device#device#device#device#device#device#device #reflect .stat{border-top-color:var(--v4ink)!important}
+#device#device#device#device#device#device#device :is(.title,h1,h2,.v4-word,.v4-date,.eyebrow){text-shadow:none!important}
+.v4gap .zz{font:italic 600 15px/1 var(--v4serif);margin-right:4px}
+.v4gap .zz sup{font-size:10px}
+.v4card .ic{background:transparent!important;border:1.4px solid var(--v4ink)}
+.v4card .ic svg{stroke:var(--v4ink)}
+.v4gap .z{display:block!important;padding-right:64px}
+#device#device#device#device#device#device#device .v4card .check{border-color:var(--v4ink)!important;box-shadow:none!important}
+#tabs.v4tabs{background:rgba(250,249,246,.9)!important;border:1.2px solid rgba(22,20,18,.85)!important;box-shadow:none!important}
+body.focus-live #focusWrap .e-flower .rf{inset:12% 9%!important}
+#device#device#device#device #focus .swipe-cue{filter:invert(1) grayscale(1);opacity:.35}
+#device#device#device#device #focus .coach :is(.coach-drag,.coach-ring){filter:invert(1) grayscale(1);mix-blend-mode:multiply;opacity:.55}
+#device#device#device#device#device#device#device #focus .coach-pill{background:#fffdf8!important;border:1.4px solid var(--v4ink)!important;box-shadow:none!important}
+#device#device#device#device#device#device#device #focus .coach-pill *{color:var(--v4ink)!important}
+#device#device#device#device#device#device#device#device#device #focus #waterBtn{background:transparent!important;border:0!important;box-shadow:none!important;height:auto!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#device#device#device#device#device#device#device#device#device #focus :is(#endBtn,#resumeBtn,#remainBtn){background:transparent!important;color:var(--v4ink)!important;border:1.4px solid var(--v4ink)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#device#device#device#device#device#device#device#device#device #focus :is(#endBtn,#resumeBtn,#remainBtn) *{color:var(--v4ink)!important}
+#device#device#device#device#device#device#device#device#device #focus .focus-meta .dot{background:var(--v4ink)!important;box-shadow:none!important}
+body.focus-live #focus[data-state=break] :is(#endBtn,#resumeBtn),body.focus-live #focus[data-state=break] :is(#endBtn,#resumeBtn) *{color:#fff!important;border-color:#fff!important}
+/* rest = black night, white lines */
+#device#device#device#device#device#device#device#device#device #focus:is([data-state=break],[data-state=watering]){background:#060606!important}
+#device#device#device#device#device#device#device#device#device #focus:is([data-state=break],[data-state=watering]) :is(.eyebrow,.title,h1,p,span,b,button,label){color:#fff!important}
+#device#device#device#device#device#device#device#device#device #focus:is([data-state=break],[data-state=watering]) :is(.glass,.break-card,[class*=break]){background:transparent!important;border-color:rgba(255,255,255,.7)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#device#device#device#device#device#device#device#device#device #focus:is([data-state=break],[data-state=watering]) :is(.chip,button.btn,#endBtn,#resumeBtn){background:transparent!important;border:1.4px solid rgba(255,255,255,.8)!important;color:#fff!important}
+#device#device#device#device #focus:is([data-state=break],[data-state=watering]) .e-flower .rf img{filter:brightness(0) drop-shadow(0 0 1.5px rgba(255,255,255,.6))!important}
+#device#device#device#device #focus:is([data-state=break],[data-state=watering]) :is(.mini-album){filter:grayscale(1) invert(1)}
+#device#device#device#device #focus:is([data-state=break],[data-state=watering]) .cy-help{background:#fff!important;color:#000!important}
+#device#device#device#device#device#device#device#device#device#device #focus:is([data-state=break],[data-state=watering]) .cy-help{color:#000!important}
+#device#device#device#device#device#device#device#device :is(#prefs,#bouquet,#bloom) .icon-btn{background:transparent!important;border:1.4px solid var(--v4ink)!important;box-shadow:none!important;color:var(--v4ink)!important}
+#device#device#device#device#device#device#device#device :is(#prefs,#bouquet,#bloom) .icon-btn svg{stroke:var(--v4ink)!important;color:var(--v4ink)!important}
+#device#device#device#device#device#device#device#device #prefs .switch{background:rgba(22,20,18,.18)!important}
+#device#device#device#device#device#device#device#device #prefs .switch:is(.on,[aria-pressed=true],[aria-checked=true]){background:var(--v4ink)!important}
