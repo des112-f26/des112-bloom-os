@@ -8,7 +8,7 @@ Pick a tape for what you are doing (Study, Work, Cardio, Drive…), lock in, and
 
 - Project site: https://des112-f26.github.io/des112-bloom-os/
 - App demo: https://des112-f26.github.io/des112-bloom-os/app/
-- App 4.0 (real flowers, retro poster): https://des112-f26.github.io/des112-bloom-os/app4/
+- App 4.0 (built on 3.0: real flowers, retro poster): https://des112-f26.github.io/des112-bloom-os/app4/
 - Repository: https://github.com/des112-f26/des112-bloom-os
 
 To use it like an app on iPhone, open the demo in Safari, then tap **Share → Add to Home Screen**.
@@ -29,7 +29,7 @@ docs/              everything GitHub Pages serves
   index.html       project / documentation website
   assets/          icon, screenshots, demo video, research and Are.na images, photos
   app/index.html   the built, working demo
-  app4/            version 4.0: real flower time-lapses cut out frame by frame (index.html, app.css, app.js, music.js, flowers/)
+  app4/            version 4.0: the 3.0 app (index.html) plus a 4.0 layer (v4.css, v4.js) and real flower frames (flowers/)
 ```
 
 The scripts in `src/build/` were written for the original working folder, so some of their paths still point to that layout.
@@ -40,7 +40,7 @@ The scripts in `src/build/` were written for the original working folder, so som
 - 3D rendering: [three.js](https://threejs.org) (MIT License), loaded from jsDelivr
 - Fonts: [Inter](https://fonts.google.com/specimen/Inter) and [Montserrat](https://fonts.google.com/specimen/Montserrat) from Google Fonts (SIL Open Font License)
 - Background images on the Library, Lock in, Reminders and Reflect screens: provided by the designer
-- Flower time-lapse videos in 4.0 (Wikimedia Commons, CC BY 3.0): Garden Rose by Alex Tr, Peony by Zuzka Slaninková, Night Queen (Epiphyllum oxypetalum) by Grant Nielsen, Portulaca by Ajith Samuel. Backgrounds removed and turned into frames for the app; the tools are in `src/app4-tools/`.
+- Flower time-lapse videos in 4.0: Alstroemeria from Pexels ("Timelapse of alstroemeria flower blooming in darkness", Pexels free license); Garden Rose by Alex Tr, Peony by Zuzka Slaninková, Night Queen (Epiphyllum oxypetalum) by Grant Nielsen, Portulaca by Ajith Samuel (Wikimedia Commons, CC BY 3.0). Backgrounds removed and turned into frames for the app; the tools are in `src/app4-tools/`.
 
 ## How I used AI
 
